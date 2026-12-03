@@ -1,12 +1,17 @@
+import os
 from mysql import connector
+from dotenv import load_dotenv
+
+load_dotenv()
 class ProductManager:
     def __init__(self):
         self.connection = connector.connect(
-            user = "root",
-            password = "Abdulsalam@098",
-            database = "shop_db",
-            host = "localhost"
+            user =os.getenv("DB_USER"),
+            password = os.getenv("DB_PASSWORD"),
+            database = os.getenv("DB_NAME"),
+            host = os.getenv("DB_HOST")
         )
+        
         print("Database connected successfully....!")
         
     def get_object(self, id=None):
